@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengumuman Kelulusan SMAN 1 KEC. MUNGKA TA 2024/2025</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+    .result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background-color: #fff; }
+    .btn { padding: 8px 16px; background: #28a745; color: #fff; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Pengumuman Kelulusan</h2>
+  <p>SMAN 1 KEC. MUNGKA - TA 2024/2025</p>
+  <label for="nisn">Masukkan NISN:</label>
+  <input type="text" id="nisn" placeholder="Contoh: 0052214335" />
+  <button class="btn" onclick="cekKelulusan()">Cek Kelulusan</button>
+
+  <div id="hasil" class="result" style="display:none;"></div>
+
+  <script>
+    const data = {
+      "0052214335": "Auliatul Zahra",
+      "0062018815": "Aghifa Maulina",
+      "0064224484": "Aliyah Sarah",
+      "0069215521": "Fitri Cahyana Elisa",
+      "0054759852": "Gina Desri Yanti",
+      "0076835032": "Gio Putra Bahricha",
+      "0137828487": "Hafna Ilmy Muhalla",
+      "0051150648": "Jannatul Najla",
+      "0069138799": "M. Adyt Habibi",
+      "0063023086": "Miftahul Jannah",
+      "0057896514": "Muhammad Habil",
+      "0068243799": "Nabil Dwi Hadinata",
+      "0052690057": "Putri Amelia",
+      "0065688499": "Putri Riyesti",
+      "3035832978": "Rahma Dania",
+      "0068495110": "Saskia Lisya",
+      "0063915665": "Saura Sakinah",
+      "0052734232": "Siti Hana",
+      "0055037470": "Adinda Kurniatul",
+      "0053713190": "Agusri Bardi",
+      "0055222623": "Alan Pratama Ramadhan",
+      "0062150664": "Amel Nurokta. R",
+      "0065848309": "Betania",
+      "0063216090": "Delvia Zalfina Anjani",
+      "0069211726": "Febria Ragil",
+      "0062503330": "Fitri Handayani",
+      "0076046129": "Geni Marealdo",
+      "0067425178": "Husna Mutmainnah",
+      "0032665137": "Husnul Abdi",
+      "0071137169": "Ilham Setiawan",
+      "0069245295": "Khanaya Maharani",
+      "0062713339": "Leoni Angraini",
+      "0056056143": "Lusi Diyelfa",
+      "0049839970": "Mayora Fael",
+      "0042118376": "M. Rahmat",
+      "0055029020": "Muhammad Jefri",
+      "0061599373": "Muhammad Naufal",
+      "0046285391": "Puja Az-Zahra",
+      "0014439870": "Rahma Dina",
+      "0036055660": "Rahmawati",
+      "0055721950": "Reky Firmansyah",
+      "0054571689": "Riski Ananda Putra",
+      "0064352314": "Vinola",
+      "0066771088": "Yolanda Zalni Putri"
+    };
+
+    function cekKelulusan() {
+      const nisn = document.getElementById("nisn").value.trim();
+      const hasil = document.getElementById("hasil");
+
+      if (data[nisn]) {
+        const nama = data[nisn];
+        hasil.innerHTML = `<p><strong>Nama:</strong> ${nama}</p>
+                           <p><strong>Status:</strong> LULUS</p>
+                           <button class="btn" onclick="cetakPDF('${nisn}', '${nama}')">Cetak Bukti Kelulusan</button>`;
+        hasil.style.display = "block";
+      } else {
+        hasil.innerHTML = `<p style="color:red;">Data tidak ditemukan. Periksa kembali NISN Anda.</p>`;
+        hasil.style.display = "block";
+      }
+    }
+
+    function cetakPDF(nisn, nama) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(16);
+      doc.text("BUKTI KELULUSAN", 70, 20);
+      doc.setFontSize(12);
+      doc.text(`NISN: ${nisn}`, 20, 40);
+      doc.text(`Nama: ${nama}`, 20, 50);
+      doc.text("Status: LULUS", 20, 60);
+      doc.text("SMAN 1 KEC. MUNGKA", 20, 80);
+      doc.text("Tahun Ajaran 2024/2025", 20, 90);
+      doc.save(`Bukti_Kelulusan_${nisn}.pdf`);
+    }
+  </script>
+</body>
+</html>
